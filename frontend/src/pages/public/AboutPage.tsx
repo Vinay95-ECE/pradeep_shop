@@ -7,12 +7,12 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       <Navbar />
-      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest">
             About PK Pathology & Pharmacy
           </span>
-          <h1 className="text-4xl font-extrabold mt-2 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">
             Trusted Clinical Diagnostics & Licensed Pharmacy Care
           </h1>
           <p className="text-slate-400 text-sm leading-relaxed">
@@ -22,7 +22,88 @@ export const AboutPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        {/* Facility Photo Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
+            <img
+              src="/images/pathology-lab.jpg"
+              alt="PK Pathology Automated Laboratory"
+              className="w-full h-56 object-cover"
+            />
+            <div className="p-4">
+              <h2 className="font-bold text-sm text-slate-100">Automated Diagnostic Laboratory</h2>
+              <p className="text-xs text-slate-400 mt-1">
+                High-throughput hematology & biochemistry analyzers with barcode sample tracking.
+              </p>
+            </div>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
+            <img
+              src="/images/pharmacy-store.jpg"
+              alt="PK Licensed Pharmacy Interior"
+              className="w-full h-56 object-cover"
+            />
+            <div className="p-4">
+              <h2 className="font-bold text-sm text-slate-100">Licensed Dispensary & Pharmacy</h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Temperature-controlled storage with verified batch & expiry compliance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Clinical Leadership */}
+        <div className="mb-14">
+          <h2 className="text-2xl font-extrabold text-center mb-8">Clinical Leadership & Specialists</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800">
+              <img
+                src="/images/lab-incharge.jpg"
+                alt="Dr. Pradeep Kumar - Lab In-Charge"
+                className="w-full h-60 object-cover object-top"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-base text-slate-100">Dr. Pradeep Kumar, MD</h3>
+                <p className="text-xs text-cyan-400 font-semibold">Chief Pathologist & Lab In-Charge</p>
+                <p className="text-xs text-slate-400 mt-2">
+                  Oversees diagnostic accuracy, quality control, and digitally verified report release.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800">
+              <img
+                src="/images/chief-pharmacist.jpg"
+                alt="Dr. Ananya Sharma - Chief Pharmacist"
+                className="w-full h-60 object-cover object-top"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-base text-slate-100">Dr. Ananya Sharma, M.Pharm</h3>
+                <p className="text-xs text-emerald-400 font-semibold">Chief Clinical Pharmacist</p>
+                <p className="text-xs text-slate-400 mt-2">
+                  Leads prescription screening, dosage validation, and authentic medicine procurement.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800">
+              <img
+                src="/images/home-collection.jpg"
+                alt="Home Sample Collection Team"
+                className="w-full h-60 object-cover object-top"
+              />
+              <div className="p-4">
+                <h3 className="font-bold text-base text-slate-100">Home Phlebotomy Division</h3>
+                <p className="text-xs text-indigo-400 font-semibold">Doorstep Diagnostic Care</p>
+                <p className="text-xs text-slate-400 mt-2">
+                  Trained phlebotomists ensuring hygienic, painless sample pickup from home.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
             <Microscope className="w-8 h-8 text-cyan-400 mb-4" />
             <h2 className="text-lg font-bold mb-2">NABL-Grade Pathology</h2>

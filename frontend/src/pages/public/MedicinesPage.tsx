@@ -54,7 +54,35 @@ export const MedicinesPage: React.FC = () => {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full">
+        {/* Pharmacy Visual Banner */}
+        <div className="relative rounded-2xl overflow-hidden border border-slate-800 mb-8 bg-slate-900">
+          <img
+            src="/images/pharmacy-store.jpg"
+            alt="PK Licensed Pharmacy Dispensary"
+            className="w-full h-40 sm:h-52 object-cover opacity-65"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent" />
+          <div className="absolute inset-0 p-6 flex items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-widest block mb-1">
+                Licensed Dispensary & Batch-Tracked Store
+              </span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                100% Genuine Medicines & Prescription Care
+              </h2>
+              <p className="text-xs text-slate-300 mt-1 max-w-md">
+                Every prescription order is reviewed by Chief Pharmacist Dr. Ananya Sharma before dispatch.
+              </p>
+            </div>
+            <img
+              src="/images/chief-pharmacist.jpg"
+              alt="Chief Pharmacist"
+              className="hidden sm:block w-20 h-20 rounded-2xl object-cover object-top border-2 border-emerald-500/40 shrink-0"
+            />
+          </div>
+        </div>
+
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest block">Authentic Pharmacy Store</span>
