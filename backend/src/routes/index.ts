@@ -1,0 +1,42 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes';
+import userRoutes from './user.routes';
+import patientRoutes from './patient.routes';
+import medicineRoutes from './medicine.routes';
+import categoryRoutes from './category.routes';
+import supplierRoutes from './supplier.routes';
+import inventoryRoutes from './inventory.routes';
+import prescriptionRoutes from './prescription.routes';
+import orderRoutes from './order.routes';
+import paymentRoutes from './payment.routes';
+import pathologyRoutes from './pathology.routes';
+import reportRoutes from './report.routes';
+import offerRoutes from './offer.routes';
+import couponRoutes from './coupon.routes';
+import popupRoutes from './popup.routes';
+import notificationRoutes from './notification.routes';
+import analyticsRoutes from './analytics.routes';
+import auditRoutes from './audit.routes';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/patients', patientRoutes);
+router.use('/medicines', medicineRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/suppliers', supplierRoutes);
+router.use('/inventory', inventoryRoutes);
+router.use('/prescriptions', prescriptionRoutes);
+router.use('/orders', orderRoutes);
+router.use('/payments', paymentRoutes);
+router.use('/pathology', pathologyRoutes);
+router.use('/reports', reportRoutes);
+router.use('/offers', offerRoutes);
+router.use('/coupons', couponRoutes);
+router.use('/popups', popupRoutes);
+router.use('/notifications', notificationRoutes);
+router.use('/analytics', analyticsRoutes);
+router.use('/audit', auditRoutes);
+
+export default router;
