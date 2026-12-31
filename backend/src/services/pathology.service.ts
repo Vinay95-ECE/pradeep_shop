@@ -85,6 +85,14 @@ export class PathologyService {
     return booking;
   }
 
+  async getAllBookings() {
+    return PathologyBooking.find()
+      .populate('patientId', 'firstName lastName patientId phone email gender dateOfBirth')
+      .populate('tests', 'testName category price discountedPrice sampleType turnaroundTime parameters')
+      .sort({ createdAt: -1 })
+      .limit(100);
+  }
+
   async getPatientBookings(patientId: string) {
     return PathologyBooking.find({ patientId }).populate('tests', 'testName price discountedPrice sampleType turnaroundTime').sort({ createdAt: -1 });
   }

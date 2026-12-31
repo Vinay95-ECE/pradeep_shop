@@ -14,6 +14,7 @@ router.put('/tests/:id', requirePermission('pathology.manage'), pathologyControl
 router.delete('/tests/:id', requirePermission('pathology.manage'), pathologyController.deleteTest);
 
 router.post('/book', pathologyController.bookAppointment);
+router.get('/bookings', requirePermission('pathology.read'), pathologyController.getAllBookings);
 router.get('/bookings/patient/:patientId?', pathologyController.getPatientBookings);
 router.get('/bookings/:id', pathologyController.getBookingById);
 router.patch('/bookings/:id/status', requirePermission('pathology.manage'), pathologyController.updateBookingStatus);

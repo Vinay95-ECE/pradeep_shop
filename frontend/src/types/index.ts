@@ -153,7 +153,11 @@ export interface PathologyReport {
   bookingId?: PathologyBooking | any;
   patientId?: Patient | any;
   testId?: PathologyTest | any;
-  results: PathologyReportResult[];
+  testName?: string;
+  categoryName?: string;
+  ageGender?: string;
+  referredBy?: string;
+  results?: PathologyReportResult[];
   parameters?: Array<{
     name?: string;
     parameterName?: string;
@@ -164,8 +168,11 @@ export interface PathologyReport {
     isNormal?: boolean;
   }>;
   remarks?: string;
-  status: string;
+  status?: string;
+  verificationStatus?: string;
+  releaseStatus?: string;
   signedUrl?: string;
+  pdfDownloadPath?: string;
   verifiedBy?: User | any;
   releasedAt?: string;
   createdAt: string;

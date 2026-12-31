@@ -70,6 +70,15 @@ export class PathologyController {
     }
   };
 
+  getAllBookings = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const list = await pathologyService.getAllBookings();
+      return sendSuccess(res, list, 'All pathology bookings fetched');
+    } catch (error) {
+      next(error);
+    }
+  };
+
   getPatientBookings = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
       const patientId = (req.params.patientId as string) || req.user!.patientId;

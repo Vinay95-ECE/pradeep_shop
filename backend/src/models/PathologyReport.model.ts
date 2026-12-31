@@ -11,15 +11,19 @@ export interface IReportResultParameter {
 export interface IPathologyReport extends Document {
   reportId: string;
   patientId: Schema.Types.ObjectId;
-  bookingId: Schema.Types.ObjectId;
-  testId: Schema.Types.ObjectId;
+  bookingId?: Schema.Types.ObjectId;
+  testId?: Schema.Types.ObjectId;
+  testName?: string;
+  categoryName?: string;
+  ageGender?: string;
+  referredBy?: string;
   parameters: IReportResultParameter[];
   remarks?: string;
   pathologistId?: Schema.Types.ObjectId;
   reportDate: Date;
   verificationStatus: 'DRAFT' | 'PENDING_VERIFICATION' | 'VERIFIED' | 'REJECTED';
   releaseStatus: 'UNRELEASED' | 'RELEASED';
-  storageKey?: string; // Private S3 Storage Key for PDF
+  storageKey?: string;
   verifiedAt?: Date;
   releasedAt?: Date;
   createdAt: Date;
@@ -30,8 +34,12 @@ const pathologyReportSchema = new Schema<IPathologyReport>(
   {
     reportId: { type: String, required: true, unique: true, index: true },
     patientId: { type: Schema.Types.ObjectId, ref: 'Patient', required: true, index: true },
-    bookingId: { type: Schema.Types.ObjectId, ref: 'PathologyBooking', required: true, index: true },
-    testId: { type: Schema.Types.ObjectId, ref: 'PathologyTest', required: true, index: true },
+    bookingId: { type: Schema.Types.ObjectId, ref: 'PathologyBooking', index: true },
+    testId: { type: Schema.Types.ObjectId, ref: 'PathologyTest', index: true },
+    testName: { type: String, trim: true },
+    categoryName: { type: String, trim: true },
+    ageGender: { type: String, trim: true },
+    referredBy: { type: String, trim: true },
     parameters: [
       {
         name: String,

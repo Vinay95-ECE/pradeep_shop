@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/authStore';
 import { Button } from '../../components/ui/Button';
 import { axiosClient } from '../../api/axiosClient';
-import { ShieldCheck, Lock, Mail, User, KeyRound } from 'lucide-react';
+import { Mail, KeyRound, ShieldCheck } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -33,11 +33,6 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const autofillDemo = (demoEmail: string, demoPass: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
@@ -62,7 +57,7 @@ export const LoginPage: React.FC = () => {
               <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="email"
-                placeholder="pk95@gmail.com"
+                placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-input text-sm"
@@ -91,25 +86,9 @@ export const LoginPage: React.FC = () => {
           </Button>
         </form>
 
-        {/* Demo Quick Fills */}
-        <div className="mt-8 pt-6 border-t border-slate-800">
-          <p className="text-[11px] font-bold text-slate-400 mb-2 uppercase tracking-wider text-center">
-            Quick Auto-Fill Roles for Testing:
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => autofillDemo('pk95@gmail.com', 'AdminSecurePassword123!')}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-400 border border-cyan-500/20 text-center"
-            >
-              Super Admin
-            </button>
-            <button
-              onClick={() => autofillDemo('patient@pk.com', 'PatientPassword123!')}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-emerald-400 border border-emerald-500/20 text-center"
-            >
-              Patient Demo
-            </button>
-          </div>
+        <div className="mt-6 p-3 rounded-xl bg-slate-800/50 border border-slate-800 flex items-center gap-2 text-[11px] text-slate-400">
+          <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
+          <span>Protected by HttpOnly JWT & Role-Based Access Control. Admin login requires authorized credentials.</span>
         </div>
 
         <p className="text-center text-xs text-slate-400 mt-6">

@@ -60,7 +60,7 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'inventory.read', 'inventory.manage',
     'orders.read', 'orders.manage',
     'pathology.read', 'pathology.manage',
-    'reports.read', 'reports.send',
+    'reports.read', 'reports.create', 'reports.update', 'reports.verify', 'reports.release', 'reports.send',
     'revenue.read',
     'marketing.read', 'marketing.create', 'marketing.update', 'marketing.publish', 'marketing.delete',
     'coupon.manage', 'notification.broadcast'

@@ -6,10 +6,14 @@ import { AuthenticatedRequest } from '../middleware/auth.middleware';
 export class ReportController {
   enterResults = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
-      const { bookingId, testId, patientId, parameters, remarks } = req.body;
+      const { bookingId, testId, testName, categoryName, ageGender, referredBy, patientId, parameters, remarks } = req.body;
       const report = await reportService.enterResults({
         bookingId,
         testId,
+        testName,
+        categoryName,
+        ageGender,
+        referredBy,
         patientId,
         parameters,
         remarks,
@@ -31,6 +35,15 @@ export class ReportController {
     }
   };
 
+  getAllReports = async (_req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const reports = await reportService.getAllReports();
+      return sendSuccess(res, reports, 'All pathology reports fetched');
+    } catch (error) {
+      next(error);
+    }
+  };
+
   getPatientReports = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try {
       const patientId = (req.params.patientId as string) || req.user!.patientId;
@@ -45,7 +58,23 @@ export class ReportController {
     try {
       const reportId = req.params.reportId as string;
       const report = await reportService.getReportById(reportId, req.user!.userId, req.user!.role);
-      return sendSuccess(res, report, 'Report details and secure pre-signed download link fetched');
+      return sendSuccess(res, report, 'Report details fetched');
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  downloadReportPdf = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const reportId = req.params.reportId as string;
+      const { buffer, reportId: code } = await reportService.generateReportPdfBuffer(
+        reportId,
+        req.user!.userId,
+        req.user!.role
+      );
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `inline; filename="${code}_PK_Pathology_Report.pdf"`);
+      return res.send(buffer);
     } catch (error) {
       next(error);
     }

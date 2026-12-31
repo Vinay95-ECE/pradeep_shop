@@ -48,6 +48,23 @@ export const PatientDashboard: React.FC = () => {
     setIsReportModalOpen(true);
   };
 
+  const downloadOfficialPdf = async (report: PathologyReport) => {
+    try {
+      const res = await axiosClient.get(`/reports/${report._id}/pdf`, { responseType: 'blob' });
+      const blobUrl = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.target = '_blank';
+      link.download = `${report.reportId}_PK_Pathology_Report.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 5000);
+    } catch {
+      alert('Unable to download PDF report right now.');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       <Navbar />
@@ -184,20 +201,16 @@ export const PatientDashboard: React.FC = () => {
                         <ShieldCheck className="w-3 h-3 mr-1" /> VERIFIED & RELEASED
                       </Badge>
                     </div>
-                    <p className="text-xs text-slate-300 font-semibold">{rep.testId?.testName}</p>
+                    <p className="text-xs text-slate-300 font-semibold">{rep.testName || rep.testId?.testName || 'Pathology Investigation'}</p>
                     <p className="text-[11px] text-slate-500">Verified Date: {new Date(rep.createdAt).toLocaleDateString()}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <Button variant="glass" size="sm" onClick={() => openReportModal(rep)}>
                       View Detailed Results
                     </Button>
-                    {rep.signedUrl && (
-                      <a href={rep.signedUrl} target="_blank" rel="noopener noreferrer" download>
-                        <Button variant="primary" size="sm">
-                          <Download className="w-4 h-4 mr-1" /> PDF Report
-                        </Button>
-                      </a>
-                    )}
+                    <Button variant="primary" size="sm" onClick={() => downloadOfficialPdf(rep)}>
+                      <Download className="w-4 h-4 mr-1" /> PDF Report
+                    </Button>
                   </div>
                 </Card>
               ))

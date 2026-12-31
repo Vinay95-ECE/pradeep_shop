@@ -7,14 +7,18 @@ const router = Router();
 
 router.use(authenticate);
 
+// Admin / Pathologist list all reports
+router.get('/', requirePermission('reports.read'), reportController.getAllReports);
+
 // Pathologist parameter entry
 router.post('/results', requirePermission('reports.create'), reportController.enterResults);
 
 // Report Verification & Release (Only PATHOLOGIST / SUPER_ADMIN with reports.verify permission)
 router.post('/:reportId/verify-release', requirePermission('reports.verify'), reportController.verifyAndRelease);
 
-// View & Download Pathology Reports (Signed URLs)
+// View & Download Pathology Reports
 router.get('/patient/:patientId?', reportController.getPatientReports);
+router.get('/:reportId/pdf', reportController.downloadReportPdf);
 router.get('/:reportId', reportController.getReportById);
 
 // Send & Resend Report to Patient
