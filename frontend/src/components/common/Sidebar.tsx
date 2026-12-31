@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useState } from 'react';
+import { NavLink, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -17,15 +17,17 @@ import {
   Bell,
   Megaphone,
   TrendingUp,
-  BarChart3,
   Ticket,
   ShieldAlert,
-  Settings
+  Menu,
+  X,
+  Home
 } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore';
 
 export const Sidebar: React.FC = () => {
   const { user } = useAuthStore();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const role = user?.role || 'PATIENT';
 
   const isPathologist = role === 'PATHOLOGIST';
@@ -51,25 +53,44 @@ export const Sidebar: React.FC = () => {
     { label: 'Audit Logs', icon: ShieldAlert, path: '/admin/audit', hide: isPathologist }
   ];
 
-  return (
-    <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col min-h-screen">
-      <div className="p-6 border-b border-slate-800 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg">
-          PK
+  const renderNav = () => (
+    <>
+      <div className="p-6 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg">
+            PK
+          </div>
+          <div>
+            <span className="font-extrabold text-sm text-slate-100 block">PK MANAGEMENT</span>
+            <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">{role}</span>
+          </div>
         </div>
-        <div>
-          <span className="font-extrabold text-sm text-slate-100 block">PK MANAGEMENT</span>
-          <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">{role}</span>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen(false)}
+          className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+          aria-label="Close sidebar"
+        >
+          <X className="w-5 h-5" />
+        </button>
       </div>
 
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <Link
+          to="/"
+          onClick={() => setMobileOpen(false)}
+          className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 mb-2 border border-slate-800"
+        >
+          <Home className="w-4 h-4 text-cyan-400" />
+          Public Storefront
+        </Link>
         {menuItems
           .filter((item) => !item.hide)
           .map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
+              onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                   isActive
@@ -83,6 +104,41 @@ export const Sidebar: React.FC = () => {
             </NavLink>
           ))}
       </nav>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Mobile Sidebar Trigger */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen(true)}
+        aria-label="Open management menu"
+        className="md:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-cyan-500 text-slate-950 font-extrabold text-xs shadow-xl shadow-cyan-500/30"
+      >
+        <Menu className="w-4 h-4" />
+        Menu
+      </button>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex"
+          onClick={() => setMobileOpen(false)}
+        >
+          <aside
+            className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {renderNav()}
+          </aside>
+        </div>
+      )}
+
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex w-64 shrink-0 bg-slate-900 border-r border-slate-800 flex-col min-h-screen">
+        {renderNav()}
+      </aside>
+    </>
   );
 };

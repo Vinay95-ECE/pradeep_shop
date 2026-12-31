@@ -8,7 +8,8 @@ import { PrescriptionUploadModal } from '../../components/pharmacy/PrescriptionU
 import { ReportPDFModal } from '../../components/pathology/ReportPDFModal';
 import { Order, PathologyBooking, PathologyReport } from '../../types';
 import { axiosClient } from '../../api/axiosClient';
-import { ShoppingBag, Calendar, FileText, Download, Upload, ShieldCheck, Activity } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShoppingBag, Calendar, FileText, Download, Upload, ShieldCheck, Activity, Stethoscope, Pill } from 'lucide-react';
 
 export const PatientDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'orders' | 'bookings' | 'reports' | 'prescriptions'>('orders');
@@ -58,16 +59,28 @@ export const PatientDashboard: React.FC = () => {
             <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest block">Patient Portal</span>
             <h1 className="text-3xl font-extrabold text-slate-100">My Health & Medical Records</h1>
           </div>
-          <Button variant="primary" onClick={() => setIsRxModalOpen(true)}>
-            <Upload className="w-4 h-4 mr-2" /> Upload Doctor Prescription
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/pathology">
+              <Button variant="secondary" size="sm">
+                <Stethoscope className="w-4 h-4 mr-2 text-indigo-400" /> Book Lab Test
+              </Button>
+            </Link>
+            <Link to="/medicines">
+              <Button variant="secondary" size="sm">
+                <Pill className="w-4 h-4 mr-2 text-emerald-400" /> Order Medicines
+              </Button>
+            </Link>
+            <Button variant="primary" size="sm" onClick={() => setIsRxModalOpen(true)}>
+              <Upload className="w-4 h-4 mr-2" /> Upload Prescription
+            </Button>
+          </div>
         </div>
 
         {/* Tab Navigation */}
         <div className="flex border-b border-slate-800 gap-6 mb-8 overflow-x-auto">
           <button
             onClick={() => setActiveTab('orders')}
-            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all ${
+            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'orders' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -75,7 +88,7 @@ export const PatientDashboard: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('bookings')}
-            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all ${
+            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'bookings' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -83,7 +96,7 @@ export const PatientDashboard: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('reports')}
-            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all ${
+            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'reports' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -91,7 +104,7 @@ export const PatientDashboard: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('prescriptions')}
-            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all ${
+            className={`pb-4 text-sm font-bold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap shrink-0 ${
               activeTab === 'prescriptions' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
