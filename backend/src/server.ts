@@ -29,7 +29,7 @@ const server = http.createServer(app);
 app.use(helmet());
 app.use(
   cors({
-    origin: env.CORS_ORIGINS.split(','),
+    origin: env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean),
     credentials: true
   })
 );

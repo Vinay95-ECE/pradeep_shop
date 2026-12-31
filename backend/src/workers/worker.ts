@@ -1,5 +1,6 @@
 import { Worker, Queue } from 'bullmq';
 import { env } from '../config/env.config';
+import { redisClient, isRedisConfigured } from '../config/redis.config';
 import logger from '../config/logger';
 
 const parseRedisConnection = () => {
@@ -18,8 +19,6 @@ const parseRedisConnection = () => {
   }
 };
 
-const connection = parseRedisConnection();
-
 const defaultJobOptions = {
   attempts: 3,
   backoff: { type: 'exponential' as const, delay: 2000 },
@@ -27,15 +26,30 @@ const defaultJobOptions = {
   removeOnFail: 500
 };
 
-export const emailQueue = new Queue('emailQueue', { connection, defaultJobOptions });
-export const notificationQueue = new Queue('notificationQueue', { connection, defaultJobOptions });
-export const reportQueue = new Queue('reportQueue', { connection, defaultJobOptions });
-export const analyticsQueue = new Queue('analyticsQueue', { connection, defaultJobOptions });
-export const expiryAlertQueue = new Queue('expiryAlertQueue', { connection, defaultJobOptions });
-export const lowStockQueue = new Queue('lowStockQueue', { connection, defaultJobOptions });
-export const campaignQueue = new Queue('campaignQueue', { connection, defaultJobOptions });
+export let emailQueue: Queue | null = null;
+export let notificationQueue: Queue | null = null;
+export let reportQueue: Queue | null = null;
+export let analyticsQueue: Queue | null = null;
+export let expiryAlertQueue: Queue | null = null;
+export let lowStockQueue: Queue | null = null;
+export let campaignQueue: Queue | null = null;
 
 export const startWorkers = () => {
+  if (!isRedisConfigured || redisClient.status !== 'ready') {
+    logger.warn('Skipping BullMQ background workers because Redis is offline or unconfigured.');
+    return;
+  }
+
+  const connection = parseRedisConnection();
+
+  emailQueue = new Queue('emailQueue', { connection, defaultJobOptions });
+  notificationQueue = new Queue('notificationQueue', { connection, defaultJobOptions });
+  reportQueue = new Queue('reportQueue', { connection, defaultJobOptions });
+  analyticsQueue = new Queue('analyticsQueue', { connection, defaultJobOptions });
+  expiryAlertQueue = new Queue('expiryAlertQueue', { connection, defaultJobOptions });
+  lowStockQueue = new Queue('lowStockQueue', { connection, defaultJobOptions });
+  campaignQueue = new Queue('campaignQueue', { connection, defaultJobOptions });
+
   const emailWorker = new Worker(
     'emailQueue',
     async (job) => {
