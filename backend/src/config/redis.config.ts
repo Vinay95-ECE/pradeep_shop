@@ -6,6 +6,7 @@ export const redisClient = new Redis(env.REDIS_URL, {
   // Disable aggressive retries and offline queue so the app can start without a running Redis instance.
   maxRetriesPerRequest: null,
   enableOfflineQueue: false,
+  tls: env.REDIS_URL.startsWith('rediss://') ? {} : undefined,
   // Optional simple reconnection back‑off (in ms)
   retryStrategy(times) {
     return Math.min(times * 100, 5000);

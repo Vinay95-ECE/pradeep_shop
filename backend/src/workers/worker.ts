@@ -8,7 +8,9 @@ const parseRedisConnection = () => {
     return {
       host: parsed.hostname || '127.0.0.1',
       port: Number(parsed.port) || 6379,
-      password: parsed.password || undefined,
+      username: parsed.username ? decodeURIComponent(parsed.username) : undefined,
+      password: parsed.password ? decodeURIComponent(parsed.password) : undefined,
+      tls: parsed.protocol === 'rediss:' ? {} : undefined,
       maxRetriesPerRequest: null as null
     };
   } catch {
