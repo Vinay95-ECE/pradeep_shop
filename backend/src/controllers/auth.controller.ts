@@ -5,21 +5,32 @@ import { env } from '../config/env.config';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 
 export class AuthController {
-  private setTokenCookies(res: Response, accessToken: string, refreshToken: string) {
+  private getCookieOptions() {
     const isProd = env.NODE_ENV === 'production';
     const useSecure = env.COOKIE_SECURE || isProd;
-    res.cookie('accessToken', accessToken, {
+    return {
       httpOnly: true,
       secure: useSecure,
-      sameSite: useSecure ? 'none' : 'lax',
+      sameSite: (useSecure ? 'none' : 'lax') as 'none' | 'lax',
+    };
+  }
+
+  private setTokenCookies(res: Response, accessToken: string, refreshToken: string) {
+    const baseOpts = this.getCookieOptions();
+    res.cookie('accessToken', accessToken, {
+      ...baseOpts,
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
     res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: useSecure,
-      sameSite: useSecure ? 'none' : 'lax',
+      ...baseOpts,
       maxAge: 15 * 24 * 60 * 60 * 1000 // 15 days
     });
+  }
+
+  private clearTokenCookies(res: Response) {
+    const baseOpts = this.getCookieOptions();
+    res.clearCookie('accessToken', baseOpts);
+    res.clearCookie('refreshToken', baseOpts);
   }
 
   register = async (req: Request, res: Response, next: NextFunction) => {
@@ -68,8 +79,7 @@ export class AuthController {
     try {
       const refreshToken = req.cookies.refreshToken || req.body.refreshToken;
       await authService.logout(refreshToken);
-      res.clearCookie('accessToken');
-      res.clearCookie('refreshToken');
+      this.clearTokenCookies(res);
       return sendSuccess(res, null, 'Logged out successfully');
     } catch (error) {
       next(error);
@@ -81,8 +91,7 @@ export class AuthController {
       if (req.user) {
         await authService.logoutAllDevices(req.user.userId);
       }
-      res.clearCookie('accessToken');
-      res.clearCookie('refreshToken');
+      this.clearTokenCookies(res);
       return sendSuccess(res, null, 'Logged out from all devices successfully');
     } catch (error) {
       next(error);
