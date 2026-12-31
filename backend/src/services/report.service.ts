@@ -57,9 +57,9 @@ export class ReportService {
     const test: any = report.testId || {};
     const pathologist: any = report.pathologistId || {};
 
-    let pathologistName = 'Dr. Pradeep Kumar';
+    let pathologistName = 'Pradeep Kumar';
     if (pathologist?.firstName) {
-      pathologistName = `Dr. ${pathologist.firstName} ${pathologist.lastName || ''}`.trim();
+      pathologistName = `${pathologist.firstName} ${pathologist.lastName || ''}`.trim();
     }
 
     const ageGender =
@@ -73,7 +73,7 @@ export class ReportService {
       patientName: `${patient.firstName || 'Patient'} ${patient.lastName || ''}`.trim(),
       patientId: patient.patientId || 'PK-PAT',
       ageGender,
-      doctorName: report.referredBy || 'Self / Dr. Pradeep Kumar',
+      doctorName: report.referredBy || 'Self / Pradeep Kumar',
       sampleId: report.bookingId?.bookingId || `SMP-${report.reportId}`,
       collectionTime: (report.createdAt || new Date()).toISOString(),
       reportDate: (report.releasedAt || report.reportDate || new Date()).toISOString(),

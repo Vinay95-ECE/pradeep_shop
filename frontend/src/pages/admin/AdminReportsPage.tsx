@@ -38,7 +38,7 @@ export const AdminReportsPage: React.FC = () => {
   const [testName, setTestName] = useState<string>('Complete Blood Count (CBC)');
   const [categoryName, setCategoryName] = useState<string>('Hematology');
   const [ageGender, setAgeGender] = useState<string>('30 Yrs / Male');
-  const [referredBy, setReferredBy] = useState<string>('Dr. Pradeep Kumar');
+  const [referredBy, setReferredBy] = useState<string>('Self / Pradeep Kumar');
 
   const [isResultEntryOpen, setIsResultEntryOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

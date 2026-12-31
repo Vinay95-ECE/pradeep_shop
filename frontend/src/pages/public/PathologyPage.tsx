@@ -63,10 +63,10 @@ export const PathologyPage: React.FC = () => {
           <div className="absolute inset-0 p-6 flex items-center justify-between gap-4">
             <div>
               <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-widest block mb-1">
-                NABL Accredited Diagnostic Center
+                Trusted Diagnostic Center • 3+ Years Experience
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-white">
-                Verified Reports by Dr. Pradeep Kumar, MD
+                Accurate Reports by Pathology Expert Pradeep Kumar
               </h2>
               <p className="text-xs text-slate-300 mt-1 max-w-md">
                 Free doorstep sample pickup available from 6:00 AM – 10:00 PM with instant digital PDF reports.

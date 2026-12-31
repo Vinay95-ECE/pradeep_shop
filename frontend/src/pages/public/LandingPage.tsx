@@ -129,16 +129,16 @@ export const LandingPage: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <img
                     src="/images/lab-incharge.jpg"
-                    alt="Dr. Pradeep Kumar - Lab In-Charge"
+                    alt="Pradeep Kumar - Lab In-Charge"
                     className="w-11 h-11 rounded-xl object-cover object-top border border-cyan-500/40"
                   />
                   <div>
-                    <p className="text-xs font-extrabold text-slate-100">Dr. Pradeep Kumar, MD</p>
-                    <p className="text-[11px] text-cyan-400 font-semibold">Chief Pathologist & Lab In-Charge</p>
+                    <p className="text-xs font-extrabold text-slate-100">Pradeep Kumar</p>
+                    <p className="text-[11px] text-cyan-400 font-semibold">Pathology Expert • 3+ Years Experience & Trusted</p>
                   </div>
                 </div>
                 <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-500/30 whitespace-nowrap">
-                  NABL Verified
+                  Trusted Lab
                 </span>
               </div>
             </div>
@@ -200,19 +200,21 @@ export const LandingPage: React.FC = () => {
           <div className="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-all">
             <img
               src="/images/lab-incharge.jpg"
-              alt="Dr. Pradeep Kumar - Chief Pathologist & Lab In-Charge"
+              alt="Pradeep Kumar - Lab In-Charge"
               className="w-full h-64 object-cover object-top"
             />
             <div className="p-5">
               <div className="flex items-center justify-between gap-2 mb-1">
-                <h3 className="text-base font-extrabold text-slate-100">Dr. Pradeep Kumar</h3>
+                <h3 className="text-base font-extrabold text-slate-100">Pradeep Kumar</h3>
                 <span className="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 text-[10px] font-bold">
                   Lab In-Charge
                 </span>
               </div>
-              <p className="text-xs font-semibold text-indigo-400 mb-2">MD (Pathology) • Reg. No. MCI-48219</p>
+              <p className="text-xs font-semibold text-indigo-400 mb-2">
+                Pathology Expert • More than 3 Years Experience & Trusted
+              </p>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Supervises automated hematology & biochemistry panels and digitally signs every verified diagnostic report.
+                Supervises automated hematology & biochemistry panels and ensures accurate, trusted diagnostic reports.
               </p>
             </div>
           </div>

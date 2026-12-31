@@ -127,7 +127,7 @@ export const generatePathologyReportPDF = (data: PathologyReportPDFData): Promis
 
     doc.text(`Report ID    : ${data.reportId}`, 310, 151);
     doc.text(`Report Date  : ${new Date(data.reportDate).toLocaleDateString()}`, 310, 165);
-    doc.text(`Ref. By      : ${data.doctorName || 'Self / Dr. Pradeep Kumar'}`, 310, 179);
+    doc.text(`Ref. By      : ${data.doctorName || 'Self / Pradeep Kumar'}`, 310, 179);
 
     // Test Title Bar
     doc.rect(36, 214, 523, 24).fill('#1e3a8a');
@@ -197,7 +197,7 @@ export const generatePathologyReportPDF = (data: PathologyReportPDFData): Promis
     doc.fillColor('#1e3a8a').font('Helvetica-Bold').fontSize(12);
     doc.text('Pathologist', 36, 734, { width: 523, align: 'right' });
     doc.fillColor('#475569').font('Helvetica').fontSize(8);
-    doc.text(data.pathologistName || 'Dr. Pradeep Kumar (MD Pathology)', 36, 750, {
+    doc.text(data.pathologistName || 'Pradeep Kumar (Pathology Expert • 3+ Yrs Exp.)', 36, 750, {
       width: 523,
       align: 'right'
     });

@@ -59,14 +59,16 @@ export const AboutPage: React.FC = () => {
             <div className="rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800">
               <img
                 src="/images/lab-incharge.jpg"
-                alt="Dr. Pradeep Kumar - Lab In-Charge"
+                alt="Pradeep Kumar - Lab In-Charge"
                 className="w-full h-60 object-cover object-top"
               />
               <div className="p-4">
-                <h3 className="font-bold text-base text-slate-100">Dr. Pradeep Kumar, MD</h3>
-                <p className="text-xs text-cyan-400 font-semibold">Chief Pathologist & Lab In-Charge</p>
+                <h3 className="font-bold text-base text-slate-100">Pradeep Kumar</h3>
+                <p className="text-xs text-cyan-400 font-semibold">
+                  Pathology Expert • More than 3 Years Experience & Trusted
+                </p>
                 <p className="text-xs text-slate-400 mt-2">
-                  Oversees diagnostic accuracy, quality control, and digitally verified report release.
+                  Oversees diagnostic accuracy, quality control, and verified pathology report release.
                 </p>
               </div>
             </div>
